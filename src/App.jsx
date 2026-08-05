@@ -1,4 +1,5 @@
 import { motion, useScroll, useSpring } from 'framer-motion';
+import { Heart } from 'lucide-react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -44,7 +45,7 @@ function App() {
         <div className="container">
           <div className="footer-content">
             <p>© {new Date().getFullYear()} - Développeuse React JS. Tous droits réservés.</p>
-            <p>Conçu avec ❤️ en React JS</p>
+            <p>Conçu avec <Heart size={14} style={{ display: 'inline', verticalAlign: '-2px', color: 'var(--fushia)' }} /> en React JS</p>
           </div>
         </div>
       </footer>
