@@ -63,14 +63,13 @@ const About = () => {
             </h3>
             
             <p className="about-paragraph">
-              D&eacute;veloppeuse Frontend sp&eacute;cialis&eacute;e en <strong>React JS</strong> avec une passion pour 
-              la cr&eacute;ation d&rsquo;interfaces modernes et performantes.
+              D&eacute;veloppeuse <strong>Full-Stack</strong> avec une double expertise : <strong>React JS</strong> 
+              pour des interfaces modernes et performantes, et <strong>Node.js</strong> pour des backends robustes.
             </p>
             
             <p className="about-paragraph">
-              Je combine mon expertise en <strong>Frontend</strong> avec une solide maîtrise des 
-              bases de données (<strong>Firebase, MySQL, SQLite</strong>) pour créer des applications 
-              web complètes qui offrent une expérience exceptionnelle.
+              Je conçois des applications <strong>complètes</strong> du frontend au backend, avec une solide maîtrise des 
+              bases de données (<strong>Firebase, MySQL, SQLite</strong>) pour offrir une expérience exceptionnelle.
             </p>
             
             <p className="about-paragraph">

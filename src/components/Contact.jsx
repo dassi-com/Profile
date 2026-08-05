@@ -19,21 +19,41 @@ const Contact = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulation d'envoi
-    setTimeout(() => {
+    setSubmitStatus(null);
+
+    try {
+      const response = await fetch('api/sendmail.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setSubmitStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setSubmitStatus('error');
+      }
+    } catch (error) {
+      setSubmitStatus('error');
+    } finally {
       setIsSubmitting(false);
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', message: '' });
-      
-      // Réinitialiser le statut après 5 secondes
+
       setTimeout(() => {
         setSubmitStatus(null);
       }, 5000);
-    }, 1500);
+    }
   };
 
   return (
@@ -181,6 +201,16 @@ const Contact = () => {
                   animate={{ opacity: 1, y: 0 }}
                 >
                   Message envoyé avec succès ! Je vous répondrai dans les plus brefs délais.
+                </motion.div>
+              )}
+
+              {submitStatus === 'error' && (
+                <motion.div 
+                  className="error-message"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  Une erreur est survenue lors de l'envoi. Veuillez réessayer.
                 </motion.div>
               )}
             </form>
@@ -347,6 +377,16 @@ const Contact = () => {
           border-radius: 10px;
           text-align: center;
           border: 1px solid rgba(0, 200, 0, 0.2);
+        }
+        
+        .error-message {
+          margin-top: 20px;
+          padding: 15px;
+          background-color: rgba(255, 0, 0, 0.1);
+          color: #f87171;
+          border-radius: 10px;
+          text-align: center;
+          border: 1px solid rgba(255, 0, 0, 0.2);
         }
         
         @media (max-width: 1024px) {

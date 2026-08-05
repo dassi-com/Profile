@@ -240,7 +240,7 @@ const Hero = () => {
               whileHover={{ scale: 1.05 }}
             >
               <Code2 size={16} />
-              <span>Développeuse Frontend React JS</span>
+              <span>Développeuse Full-Stack</span>
             </motion.div>
             
             <h2 className="hero-title">
@@ -252,7 +252,7 @@ const Hero = () => {
             <p className="hero-description">
               Passionn&eacute;e par la cr&eacute;ation d&rsquo;interfaces modernes et performantes, 
               je combine design et technologie pour donner vie à vos projets web.
-               Sp&eacute;cialis&eacute;e en React JS avec une touche de design f&eacute;minin et &eacute;l&eacute;gant.
+               Sp&eacute;cialis&eacute;e en <strong>Full-Stack</strong> avec React JS, Node.js et les bases de données.
             </p>
             
             <div className="hero-buttons">
@@ -290,7 +290,7 @@ const Hero = () => {
                   
                   <img 
                     src={kid} 
-                    alt="Dorlane Dassi - Développeuse React JS" 
+                    alt="Dorlane Dassi - Développeuse Full-Stack" 
                     className="profile-image"
                   />
                   
