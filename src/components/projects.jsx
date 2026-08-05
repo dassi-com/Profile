@@ -52,7 +52,7 @@ const Projects = () => {
       description: "Mon premier projet : plateforme innovante connectant directement agriculteurs locaux et restaurateurs pour une cuisine 100% locale, bio et traçable du champ à l'assiette.",
       technologies: ["JavaScript", "HTML5", "Tailwind CSS", "Node.js", "Express"],
       imageColor: "#27ca3f",
-      liveLink:  "https://agrid-delish.vercel.app",  // Lien vers la démo
+      liveLink:  "https://agridelish.vercel.app",  // Lien vers la démo
       githubLink:"https://github.com/dassi-com/Agridelish/", // Lien GitHub
       status: "Complet",
       icon: <Leaf />,
