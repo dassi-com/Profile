@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { ChevronRight,  Code2 } from 'lucide-react';
-import kid from "../assets/me.jpg"
+import { ChevronRight, Code2 } from 'lucide-react';
+import kid from "../assets/me.png"
 
 const Hero = () => {
   const floatingAnimation = {
@@ -24,7 +24,7 @@ const Hero = () => {
     delay: Math.random() * 5,
     duration: Math.random() * 15 + 15, // Plus lentes
     isStar: Math.random() > 0.6,
-    opacity: Math.random() * 0.4 + 0.3, // Plus opaques
+    opacity: Math.random() * 0.25 + 0.15, // Plus subtiles
     blur: Math.random() * 1.5 + 0.5
   }));
 
@@ -250,16 +250,16 @@ const Hero = () => {
             </h2>
             
             <p className="hero-description">
-              Passionnée par la création d'interfaces modernes et performantes, 
+              Passionn&eacute;e par la cr&eacute;ation d&rsquo;interfaces modernes et performantes, 
               je combine design et technologie pour donner vie à vos projets web.
-              Spécialisée en React JS avec une touche de design féminin et élégant.
+               Sp&eacute;cialis&eacute;e en React JS avec une touche de design f&eacute;minin et &eacute;l&eacute;gant.
             </p>
             
             <div className="hero-buttons">
               <motion.a 
                 href="#about" 
                 className="btn btn-outline"
-                whileHover={{ scale: 1.05, backgroundColor: "rgba(255, 0, 255, 0.1)" }}
+                whileHover={{ scale: 1.05, backgroundColor: "rgba(224, 106, 224, 0.1)" }}
                 whileTap={{ scale: 0.95 }}
               >
                 En savoir plus sur moi
@@ -267,7 +267,7 @@ const Hero = () => {
               <motion.a 
                 href="#projects" 
                 className="btn"
-                whileHover={{ scale: 1.05, boxShadow: "0 15px 30px rgba(255, 0, 255, 0.4)" }}
+                whileHover={{ scale: 1.05, boxShadow: "0 15px 30px rgba(224, 106, 224, 0.3)" }}
                 whileTap={{ scale: 0.95 }}
               >
                 Voir mes projets <ChevronRight size={20} />
@@ -337,31 +337,31 @@ const Hero = () => {
         .floating-element.bubble {
           background: radial-gradient(
             circle at 30% 30%,
-            rgba(255, 0, 255, 0.4) 0%,
-            rgba(255, 102, 255, 0.25) 40%,
-            rgba(255, 0, 255, 0.1) 70%,
+            rgba(224, 106, 224, 0.35) 0%,
+            rgba(207, 143, 207, 0.2) 40%,
+            rgba(224, 106, 224, 0.08) 70%,
             transparent 100%
           );
-          border: 2px solid rgba(255, 0, 255, 0.5);
+          border: 2px solid rgba(224, 106, 224, 0.4);
           box-shadow: 
-            0 0 30px rgba(255, 0, 255, 0.4),
-            0 0 60px rgba(255, 102, 255, 0.2),
-            inset 0 0 20px rgba(255, 255, 255, 0.1);
+            0 0 30px rgba(224, 106, 224, 0.3),
+            0 0 60px rgba(207, 143, 207, 0.15),
+            inset 0 0 20px rgba(255, 255, 255, 0.05);
         }
         
         .floating-element.big-bubble {
           background: radial-gradient(
             circle at 30% 30%,
-            rgba(255, 0, 255, 0.3) 0%,
-            rgba(255, 102, 255, 0.2) 40%,
-            rgba(255, 0, 255, 0.1) 70%,
+            rgba(224, 106, 224, 0.25) 0%,
+            rgba(207, 143, 207, 0.15) 40%,
+            rgba(224, 106, 224, 0.08) 70%,
             transparent 100%
           );
-          border: 3px solid rgba(255, 0, 255, 0.4);
+          border: 3px solid rgba(224, 106, 224, 0.3);
           box-shadow: 
-            0 0 50px rgba(255, 0, 255, 0.3),
-            0 0 100px rgba(255, 102, 255, 0.15),
-            inset 0 0 30px rgba(255, 255, 255, 0.1);
+            0 0 50px rgba(224, 106, 224, 0.2),
+            0 0 100px rgba(207, 143, 207, 0.1),
+            inset 0 0 30px rgba(255, 255, 255, 0.05);
         }
         
         .floating-element.star {
@@ -377,8 +377,8 @@ const Hero = () => {
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
-          background: rgba(255, 0, 255, 0.6);
-          box-shadow: 0 0 15px rgba(255, 0, 255, 0.8);
+          background: rgba(224, 106, 224, 0.45);
+          box-shadow: 0 0 15px rgba(224, 106, 224, 0.6);
         }
         
         .floating-element.star::before {
@@ -406,10 +406,10 @@ const Hero = () => {
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
-          background: rgba(255, 0, 255, 0.7);
+          background: rgba(224, 106, 224, 0.55);
           box-shadow: 
-            0 0 20px rgba(255, 0, 255, 1),
-            0 0 40px rgba(255, 102, 255, 0.5);
+            0 0 20px rgba(224, 106, 224, 0.7),
+            0 0 40px rgba(207, 143, 207, 0.35);
         }
         
         .floating-element.big-star::before {
@@ -428,30 +428,30 @@ const Hero = () => {
         .floating-element:nth-child(3n) {
           background: radial-gradient(
             circle at 30% 30%,
-            rgba(255, 102, 255, 0.5) 0%,
-            rgba(255, 153, 255, 0.3) 40%,
-            rgba(255, 102, 255, 0.15) 70%,
+            rgba(207, 143, 207, 0.4) 0%,
+            rgba(214, 160, 214, 0.25) 40%,
+            rgba(207, 143, 207, 0.12) 70%,
             transparent 100%
           );
-          border-color: rgba(255, 102, 255, 0.6);
+          border-color: rgba(207, 143, 207, 0.45);
           box-shadow: 
-            0 0 35px rgba(255, 102, 255, 0.5),
-            0 0 70px rgba(255, 153, 255, 0.3),
-            inset 0 0 25px rgba(255, 255, 255, 0.15);
+            0 0 35px rgba(207, 143, 207, 0.35),
+            0 0 70px rgba(214, 160, 214, 0.2),
+            inset 0 0 25px rgba(255, 255, 255, 0.1);
         }
         
         .floating-element:nth-child(5n) {
           background: radial-gradient(
             circle at 30% 30%,
-            rgba(204, 0, 204, 0.5) 0%,
-            rgba(230, 0, 230, 0.3) 40%,
-            rgba(204, 0, 204, 0.15) 70%,
+            rgba(181, 74, 181, 0.4) 0%,
+            rgba(200, 90, 200, 0.25) 40%,
+            rgba(181, 74, 181, 0.12) 70%,
             transparent 100%
           );
-          border-color: rgba(204, 0, 204, 0.6);
+          border-color: rgba(181, 74, 181, 0.45);
           box-shadow: 
-            0 0 40px rgba(204, 0, 204, 0.5),
-            0 0 80px rgba(230, 0, 230, 0.25),
+            0 0 40px rgba(181, 74, 181, 0.35),
+            0 0 80px rgba(200, 90, 200, 0.2),
             inset 0 0 20px rgba(255, 255, 255, 0.1);
         }
         
@@ -518,14 +518,14 @@ const Hero = () => {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          background: rgba(255, 0, 255, 0.1);
+          background: rgba(224, 106, 224, 0.08);
           color: var(--fushia);
           padding: 10px 20px;
           border-radius: 30px;
           font-size: 1rem;
           font-weight: 500;
           margin-bottom: 30px;
-          border: 1px solid rgba(255, 0, 255, 0.2);
+          border: 1px solid rgba(224, 106, 224, 0.15);
           max-width: fit-content;
           backdrop-filter: blur(10px);
         }
@@ -580,8 +580,8 @@ const Hero = () => {
           overflow: hidden;
           box-shadow: 
             0 20px 40px rgba(0, 0, 0, 0.4),
-            0 8px 25px rgba(255, 0, 255, 0.25);
-          border: 1px solid rgba(255, 0, 255, 0.35);
+            0 8px 25px rgba(224, 106, 224, 0.18);
+          border: 1px solid rgba(224, 106, 224, 0.25);
           border-top-left-radius: 38px;
           border-bottom-right-radius: 38px;
           border-top-right-radius: 18px;
@@ -653,8 +653,8 @@ const Hero = () => {
           transform: translateY(-5px);
           box-shadow: 
             0 25px 50px rgba(0, 0, 0, 0.5),
-            0 12px 35px rgba(255, 0, 255, 0.35);
-          border-color: rgba(255, 0, 255, 0.5);
+            0 12px 35px rgba(224, 106, 224, 0.25);
+          border-color: rgba(224, 106, 224, 0.35);
         }
         
         .image-frame:hover .profile-image {
@@ -716,12 +716,12 @@ const Hero = () => {
           0%, 100% {
             box-shadow: 
               0 20px 40px rgba(0, 0, 0, 0.4),
-              0 8px 25px rgba(255, 0, 255, 0.25);
+              0 8px 25px rgba(224, 106, 224, 0.18);
           }
           50% {
             box-shadow: 
               0 22px 44px rgba(0, 0, 0, 0.45),
-              0 10px 30px rgba(255, 0, 255, 0.3);
+              0 10px 30px rgba(224, 106, 224, 0.22);
           }
         }
         
@@ -750,8 +750,8 @@ const Hero = () => {
           
           /* Réduire légèrement les bulles sur tablette */
           .floating-element {
-            width: ${props => props.size * 0.7}px !important;
-            height: ${props => props.size * 0.7}px !important;
+            width: 70% !important;
+            height: 70% !important;
           }
           
           .floating-element.big-bubble {

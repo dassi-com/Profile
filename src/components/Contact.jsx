@@ -62,8 +62,8 @@ const Contact = () => {
           >
             <h3 className="contact-subtitle">Travaillons ensemble</h3>
             <p className="contact-description">
-              Vous avez un projet en tête ? Une idée d'application web ? 
-              Je serais ravie d'échanger avec vous pour donner vie à votre vision.
+              Vous avez un projet en t&ecirc;te ? Une id&eacute;e d&rsquo;application web ? 
+              Je serais ravie d&rsquo;&eacute;changer avec vous pour donner vie &agrave; votre vision.
             </p>
             
             <div className="contact-details">
@@ -101,10 +101,10 @@ const Contact = () => {
             <div className="social-links">
               <p>Suivez-moi sur les réseaux</p>
               <div className="social-icons">
-                <a href="#" className="social-icon">
+                <a href="https://github.com/dassi-com" className="social-icon" target="_blank" rel="noopener noreferrer">
                   <Github size={24} />
                 </a>
-                <a href="#" className="social-icon">
+                <a href="https://linkedin.com/in/dorlane-dassi" className="social-icon" target="_blank" rel="noopener noreferrer">
                   <Linkedin size={24} />
                 </a>
               </div>

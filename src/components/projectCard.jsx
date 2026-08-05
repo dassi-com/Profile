@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import {  Github, Database, Type, Globe } from 'lucide-react';
+import { Github, Database, Type, Globe } from 'lucide-react';
+import PropTypes from 'prop-types';
 
 const ProjectCard = ({ project }) => {
   return (
@@ -340,6 +341,23 @@ const ProjectCard = ({ project }) => {
       `}</style>
     </motion.div>
   );
+};
+
+ProjectCard.propTypes = {
+  project: PropTypes.shape({
+    id: PropTypes.number,
+    title: PropTypes.string.isRequired,
+    description: PropTypes.string.isRequired,
+    technologies: PropTypes.arrayOf(PropTypes.string),
+    imageColor: PropTypes.string.isRequired,
+    liveLink: PropTypes.string,
+    githubLink: PropTypes.string,
+    status: PropTypes.string,
+    icon: PropTypes.node,
+    features: PropTypes.arrayOf(PropTypes.string),
+    dbStatus: PropTypes.string,
+    projectType: PropTypes.string
+  }).isRequired
 };
 
 export default ProjectCard;

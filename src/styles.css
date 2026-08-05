@@ -20,9 +20,9 @@ body {
 
 /* Variables de couleurs */
 :root {
-  --fushia: #ff00ff;
-  --fushia-light: #ff66ff;
-  --fushia-dark: #cc00cc;
+  --fushia: #e06ae0;
+  --fushia-light: #cf8fcf;
+  --fushia-dark: #b54ab5;
   --black: #0a0a0a;
   --black-light: #1a1a1a;
   --white: #ffffff;
@@ -77,7 +77,7 @@ body {
 
 .btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(255, 0, 255, 0.3);
+  box-shadow: 0 10px 20px rgba(224, 106, 224, 0.25);
 }
 
 .btn-outline {

@@ -124,7 +124,7 @@ const Projects = () => {
             <h3>Plus de projets sur GitHub</h3>
             <p>Découvrez mes autres réalisations, contributions et projets personnels</p>
             <a 
-              href="https://github.com/votre-username" 
+              href="https://github.com/dassi-com" 
               className="btn btn-outline"
               target="_blank"
               rel="noopener noreferrer"

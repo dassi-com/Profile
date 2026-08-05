@@ -63,8 +63,8 @@ const About = () => {
             </h3>
             
             <p className="about-paragraph">
-              Développeuse Frontend spécialisée en <strong>React JS</strong> avec une passion pour 
-              la création d'interfaces modernes et performantes.
+              D&eacute;veloppeuse Frontend sp&eacute;cialis&eacute;e en <strong>React JS</strong> avec une passion pour 
+              la cr&eacute;ation d&rsquo;interfaces modernes et performantes.
             </p>
             
             <p className="about-paragraph">
@@ -102,7 +102,7 @@ const About = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <h3 className="passions-title">
-              Ce qui m'anime
+              Ce qui m&rsquo;anime
               <span className="title-underline"></span>
             </h3>
             
@@ -136,9 +136,9 @@ const About = () => {
               transition={{ duration: 0.5, delay: 0.4 }}
             >
               <p className="cta-text">
-                Vous avez un projet en tête ? 
+                Vous avez un projet en t&ecirc;te ? 
                 <br />
-                <strong>Discutons-en autour d'un café virtuel !</strong>
+                <strong>Discutons-en autour d&rsquo;un caf&eacute; virtuel !</strong>
               </p>
               <Coffee className="coffee-icon" />
               <a href="#contact" className="btn btn-outline">Me contacter</a>

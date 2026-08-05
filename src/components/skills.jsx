@@ -121,7 +121,7 @@ const Skills = () => {
         >
           <h2 className="section-title">Mes Compétences</h2>
           <p className="section-subtitle">
-            Technologies et outils que j'utilise pour créer des applications web complètes
+            Technologies et outils que j&rsquo;utilise pour cr&eacute;er des applications web compl&egrave;tes
           </p>
           
           {/* Filtres par catégorie */}
@@ -184,7 +184,7 @@ const Skills = () => {
           <div className="database-content">
             <div className="database-item">
               <h4>Firebase</h4>
-              <p>Développement d'applications temps réel, authentication, stockage cloud et Firestore.</p>
+              <p>D&eacute;veloppement d&rsquo;applications temps r&eacute;el, authentication, stockage cloud et Firestore.</p>
             </div>
             <div className="database-item">
               <h4>MySQL</h4>
@@ -192,7 +192,7 @@ const Skills = () => {
             </div>
             <div className="database-item">
               <h4>SQLite</h4>
-              <p>Applications mobiles et desktop avec bases de données embarquées légères et performantes.</p>
+              <p>Applications mobiles et desktop avec bases de donn&eacute;es embarqu&eacute;es l&eacute;g&egrave;res et performantes.</p>
             </div>
           </div>
         </motion.div>
