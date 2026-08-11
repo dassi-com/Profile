@@ -138,7 +138,7 @@ const Parcours = () => {
         .parcours-timeline::before {
           content: '';
           position: absolute;
-          left: 7px;
+          left: 16px;
           top: 0;
           bottom: 0;
           width: 2px;

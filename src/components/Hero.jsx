@@ -69,6 +69,43 @@ const Hero = () => {
 
       <div className="hero-inner">
         <motion.div className="hero-layout" variants={container} initial="hidden" animate="show">
+          <motion.div
+            className="hero-right"
+            variants={{ hidden: { opacity: 0, scale: 0.92, x: -40 }, show: { opacity: 1, scale: 1, x: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 4.4 } } }}
+          >
+            <div className="hero-portrait-glow" />
+            <div className="hero-portrait-glow-2" />
+
+            <motion.div
+              className="hero-portrait"
+              animate={{ y: [0, -12, 0] }}
+              transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
+            >
+              <div className="hero-portrait-frame">
+                <div className="hero-portrait-shine" />
+                <img src={kid} alt="Dorlane Dassi — Développeuse Full-Stack" className="hero-img" />
+              </div>
+
+              <motion.div
+                className="hero-float-badge hero-float-badge-1"
+                animate={{ y: [0, -8, 0], rotate: [0, 3, 0] }}
+                transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut', delay: 0.5 }}
+              >
+                <div className="hero-float-icon"><Target size={16} /></div>
+                <span className="hero-float-value">20+</span>
+              </motion.div>
+
+              <motion.div
+                className="hero-float-badge hero-float-badge-2"
+                animate={{ y: [0, 8, 0] }}
+                transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut', delay: 1 }}
+              >
+                <span className="hero-float-dot" />
+                <span className="hero-float-text">Open to work</span>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+
           <div className="hero-left">
             <motion.div variants={item} className="hero-badge">
               <span className="hero-status-dot">
@@ -164,43 +201,6 @@ const Hero = () => {
               ))}
             </motion.div>
           </div>
-
-          <motion.div
-            className="hero-right"
-            variants={{ hidden: { opacity: 0, scale: 0.92, x: 40 }, show: { opacity: 1, scale: 1, x: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 4.4 } } }}
-          >
-            <div className="hero-portrait-glow" />
-            <div className="hero-portrait-glow-2" />
-
-            <motion.div
-              className="hero-portrait"
-              animate={{ y: [0, -12, 0] }}
-              transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
-            >
-              <div className="hero-portrait-frame">
-                <div className="hero-portrait-shine" />
-                <img src={kid} alt="Dorlane Dassi — Développeuse Full-Stack" className="hero-img" />
-              </div>
-
-              <motion.div
-                className="hero-float-badge hero-float-badge-1"
-                animate={{ y: [0, -8, 0], rotate: [0, 3, 0] }}
-                transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut', delay: 0.5 }}
-              >
-                <div className="hero-float-icon"><Target size={16} /></div>
-                <span className="hero-float-value">20+</span>
-              </motion.div>
-
-              <motion.div
-                className="hero-float-badge hero-float-badge-2"
-                animate={{ y: [0, 8, 0] }}
-                transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut', delay: 1 }}
-              >
-                <span className="hero-float-dot" />
-                <span className="hero-float-text">Open to work</span>
-              </motion.div>
-            </motion.div>
-          </motion.div>
         </motion.div>
       </div>
 
@@ -277,7 +277,7 @@ const Hero = () => {
 
         .hero-layout {
           display: grid;
-          grid-template-columns: 1fr 440px;
+          grid-template-columns: 440px 1fr;
           gap: 60px;
           align-items: center;
         }
@@ -655,10 +655,19 @@ const Hero = () => {
         @media (max-width: 1024px) {
           .hero-layout {
             grid-template-columns: 1fr;
-            gap: 40px;
+            gap: 48px;
           }
           .hero-right {
-            display: none;
+            display: flex;
+            padding-top: 10px;
+          }
+          .hero-portrait-frame {
+            width: 340px;
+            height: 400px;
+          }
+          .hero-portrait-glow {
+            width: 420px;
+            height: 420px;
           }
         }
 
@@ -676,6 +685,15 @@ const Hero = () => {
           .hero-ctas .btn, .hero-cta-ghost, .hero-cta-link {
             width: 100%;
             justify-content: center;
+          }
+          .hero-portrait-frame {
+            width: min(300px, 82vw);
+            height: auto;
+            aspect-ratio: 380 / 460;
+          }
+          .hero-portrait-glow {
+            width: min(340px, 90vw);
+            height: min(340px, 90vw);
           }
         }
       `}</style>
