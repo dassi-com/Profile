@@ -16,7 +16,7 @@ const projects = [
     technologies: ["Next.js 14", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "Prisma ORM", "Supabase", "Flutterwave"],
     imageColor: "#00b4d8",
     image: immopig,
-    liveLink: "https://immo-eqap.onrender.com",
+    liveLink: "https://vweb-five.vercel.app/",
     githubLink: "https://github.com/dassi-com/CA-IMMO",
     status: "En production",
     features: ["Authentification (Admin/Owner/Tenant)", "Annonces vérifiées", "Favoris", "Recherche avancée", "Dashboards", "Paiement Flutterwave"],
