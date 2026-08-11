@@ -1,345 +1,280 @@
 import { motion } from 'framer-motion';
-import { Github, Database, Type, Globe } from 'lucide-react';
+import { Github, Globe, FolderOpen, ExternalLink } from 'lucide-react';
 import PropTypes from 'prop-types';
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, featured = false }) => {
   return (
-    <motion.div 
-      className="project-card"
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      whileHover={{ y: -10 }}
+    <motion.a
+      href={project.liveLink || project.githubLink}
+      target={project.liveLink ? '_blank' : undefined}
+      rel="noreferrer"
+      className={`project-card group ${featured ? 'featured' : ''}`}
+      whileHover={{ y: -6 }}
     >
-      <div 
-        className="project-header"
-        style={{ 
-          background: `linear-gradient(135deg, ${project.imageColor}20, ${project.imageColor}10)`,
-          borderBottom: `1px solid ${project.imageColor}30`
-        }}
+      {/* Zone image dégradée ou capture d'écran */}
+      <div
+        className="project-card-image"
+        style={{ background: `linear-gradient(135deg, ${project.imageColor}22, ${project.imageColor}0a)` }}
       >
-        <div className="project-icon">
-          {project.icon}
-        </div>
-        <h3 className="project-title">{project.title}</h3>
-        <div className="project-meta">
-          <span 
-            className="project-status"
-            style={{ 
-              backgroundColor: `${project.imageColor}20`,
-              color: project.imageColor,
-              border: `1px solid ${project.imageColor}40`
-            }}
-          >
-            {project.status}
-          </span>
-          <span className="project-type">
-            <Type size={14} />
-            {project.projectType}
-          </span>
-        </div>
-      </div>
-      
-      <div className="project-content">
-        <p className="project-description">{project.description}</p>
-        
-        <div className="project-features">
-          <h4>Fonctionnalités principales :</h4>
-          <ul>
-            {project.features && project.features.map((feature, index) => (
-              <li key={index}>{feature}</li>
-            ))}
-          </ul>
-        </div>
-        
-        <div className="project-technologies">
-          <h4>Stack technique :</h4>
-          <div className="tech-tags">
-            {project.technologies && project.technologies.map((tech, index) => (
-              <span key={index} className="tech-tag">{tech}</span>
-            ))}
+        {project.image ? (
+          <img src={project.image} alt={`Capture d'écran de ${project.title}`} className="project-card-img" loading="lazy" />
+        ) : (
+          <div className="project-card-icon" style={{ color: project.imageColor, background: `${project.imageColor}18` }}>
+            <FolderOpen size={featured ? 34 : 26} />
           </div>
-        </div>
-        
-        <div className="project-database">
-          <Database size={16} />
-          <span><strong>Base de données :</strong> {project.dbStatus}</span>
-        </div>
-        
-        <div className="project-links">
-          {project.liveLink && (
-            <motion.a 
-              href={project.liveLink} 
-              className="project-link live-link"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ backgroundColor: `${project.imageColor}15`, borderColor: project.imageColor }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Globe size={18} />
-              <span>Voir la démo</span>
-            </motion.a>
+        )}
+
+        <div className="project-card-shade" />
+
+        <div className="project-card-badges">
+          <span className="project-badge-cat">{project.projectType}</span>
+          {project.featured && (
+            <span className="project-badge-featured" style={{ color: project.imageColor, borderColor: `${project.imageColor}55` }}>
+              Featured
+            </span>
           )}
-          
+        </div>
+
+        <div className="project-card-overlay">
+          <ExternalLink size={18} />
+          <span>Voir le projet</span>
+        </div>
+      </div>
+
+      {/* Contenu */}
+      <div className="project-card-content">
+        <h3 className="project-card-title">{project.title}</h3>
+        <p className="project-card-tagline">{project.tagline}</p>
+        {featured && (
+          <p className="project-card-desc">{project.description}</p>
+        )}
+        <div className="project-card-tech">
+          {project.technologies.slice(0, featured ? 6 : 4).map((tech, i) => (
+            <span key={i}>{tech}</span>
+          ))}
+        </div>
+        <div className="project-card-actions">
+          {project.liveLink && (
+            <span className="project-action-live">
+              <Globe size={14} />
+              Live
+            </span>
+          )}
           {project.githubLink && (
-            <motion.a 
-              href={project.githubLink} 
-              className="project-link github-link"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', borderColor: 'rgba(255, 255, 255, 0.2)' }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Github size={18} />
-              <span>Code source</span>
-            </motion.a>
+            <span className="project-action-github">
+              <Github size={14} />
+              Source
+            </span>
           )}
         </div>
       </div>
-      
+
       <style>{`
         .project-card {
-          background-color: var(--black-light);
+          display: flex;
+          flex-direction: column;
+          height: 100%;
           border-radius: 20px;
           overflow: hidden;
-          border: 1px solid rgba(255, 255, 255, 0.05);
-          transition: all 0.3s ease;
-          height: 100%;
-          display: flex;
-          flex-direction: column;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          background: rgba(255, 255, 255, 0.02);
+          text-decoration: none;
+          cursor: pointer;
+          transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
         }
-        
+
         .project-card:hover {
-          border-color: rgba(255, 0, 255, 0.3);
-          box-shadow: 0 20px 40px rgba(255, 0, 255, 0.1);
-          transform: translateY(-10px);
+          border-color: rgba(224, 106, 224, 0.3);
+          box-shadow: 0 20px 50px rgba(224, 106, 224, 0.12);
         }
-        
-        .project-header {
-          padding: 25px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
+
+        .project-card-image {
           position: relative;
-        }
-        
-        .project-icon {
-          width: 60px;
-          height: 60px;
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 15px;
+          height: ${featured ? '260px' : '180px'};
           display: flex;
           align-items: center;
           justify-content: center;
-          margin-bottom: 15px;
-          color: ${project.imageColor};
-          font-size: 1.8rem;
+          overflow: hidden;
+          flex-shrink: 0;
         }
-        
-        .project-title {
-          font-size: 1.8rem;
-          font-weight: 700;
-          margin-bottom: 20px;
-          color: var(--white);
+
+        .project-card-img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top;
+          transform: scale(1.02);
+          transition: transform 0.7s ease;
         }
-        
-        .project-meta {
-          display: flex;
-          gap: 15px;
-          flex-wrap: wrap;
-          justify-content: center;
+
+        .project-card:hover .project-card-img {
+          transform: scale(1.1);
         }
-        
-        .project-status {
-          padding: 6px 15px;
+
+        .project-card-shade {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(to top, rgba(10, 10, 10, 0.75), transparent 55%);
+          pointer-events: none;
+        }
+
+        .project-card-icon {
+          width: 72px;
+          height: 72px;
           border-radius: 20px;
-          font-size: 0.85rem;
-          font-weight: 600;
-          backdrop-filter: blur(10px);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: transform 0.5s ease;
         }
-        
-        .project-type {
+
+        .project-card:hover .project-card-icon {
+          transform: scale(1.12) rotate(-6deg);
+        }
+
+        .project-card-badges {
+          position: absolute;
+          top: 16px;
+          left: 16px;
+          right: 16px;
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+        }
+
+        .project-badge-cat {
+          padding: 6px 14px;
+          font-family: var(--font-mono);
+          font-size: 10px;
+          font-weight: 500;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          color: var(--white);
+          background: rgba(10, 10, 10, 0.5);
+          backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          border-radius: 999px;
+        }
+
+        .project-badge-featured {
           display: flex;
           align-items: center;
           gap: 6px;
-          padding: 6px 12px;
-          background: rgba(255, 255, 255, 0.05);
-          border-radius: 20px;
-          font-size: 0.85rem;
-          color: var(--gray);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          padding: 6px 14px;
+          font-family: var(--font-mono);
+          font-size: 10px;
+          font-weight: 500;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          background: rgba(10, 10, 10, 0.5);
+          backdrop-filter: blur(12px);
+          border: 1px solid;
+          border-radius: 999px;
         }
-        
-        .project-content {
-          padding: 25px;
-          flex-grow: 1;
+
+        .project-card-overlay {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          background: rgba(10, 10, 10, 0.55);
+          backdrop-filter: blur(6px);
+          color: var(--white);
+          font-family: var(--font-sans);
+          font-size: 14px;
+          font-weight: 600;
+          opacity: 0;
+          transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover .project-card-overlay {
+          opacity: 1;
+        }
+
+        .project-card-content {
+          padding: 24px;
           display: flex;
           flex-direction: column;
+          flex-grow: 1;
         }
-        
-        .project-description {
-          color: var(--gray);
-          line-height: 1.6;
-          margin-bottom: 25px;
-        }
-        
-        .project-features {
-          margin-bottom: 25px;
-        }
-        
-        .project-features h4 {
-          font-size: 1.1rem;
-          font-weight: 600;
-          margin-bottom: 10px;
+
+        .project-card-title {
+          font-size: ${featured ? '30px' : '20px'};
+          font-weight: 700;
+          letter-spacing: -0.02em;
           color: var(--white);
+          margin-bottom: 6px;
+          transition: color 0.3s ease;
         }
-        
-        .project-features ul {
-          list-style: none;
-          padding-left: 0;
+
+        .project-card:hover .project-card-title {
+          color: var(--fushia-light);
         }
-        
-        .project-features li {
-          padding: 5px 0;
-          padding-left: 20px;
-          position: relative;
-          color: var(--gray);
-          font-size: 0.95rem;
+
+        .project-card-tagline {
+          font-size: 13px;
+          color: rgba(255, 255, 255, 0.5);
+          margin-bottom: ${featured ? '18px' : '14px'};
         }
-        
-        .project-features li::before {
-          content: '▸';
-          position: absolute;
-          left: 0;
-          color: ${project.imageColor};
+
+        .project-card-desc {
+          font-size: 14px;
+          line-height: 1.7;
+          color: rgba(255, 255, 255, 0.4);
+          margin-bottom: 18px;
         }
-        
-        .project-technologies {
-          margin-bottom: 25px;
-        }
-        
-        .project-technologies h4 {
-          font-size: 1.1rem;
-          font-weight: 600;
-          margin-bottom: 10px;
-          color: var(--white);
-        }
-        
-        .tech-tags {
+
+        .project-card-tech {
           display: flex;
           flex-wrap: wrap;
           gap: 8px;
-        }
-        
-        .tech-tag {
-          background-color: rgba(255, 255, 255, 0.05);
-          color: var(--gray);
-          padding: 5px 12px;
-          border-radius: 15px;
-          font-size: 0.85rem;
-          border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .project-database {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          background: rgba(255, 203, 43, 0.1);
-          color: #FFCB2B;
-          padding: 12px 15px;
-          border-radius: 12px;
-          font-size: 0.9rem;
-          margin-bottom: 25px;
-          border: 1px solid rgba(255, 203, 43, 0.2);
-        }
-        
-        .project-database strong {
-          font-weight: 600;
-        }
-        
-        .project-links {
-          display: flex;
-          gap: 15px;
           margin-top: auto;
-          flex-wrap: wrap;
+          margin-bottom: 20px;
         }
-        
-        .project-link {
+
+        .project-card-tech span {
+          padding: 6px 12px;
+          border-radius: 8px;
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          color: rgba(255, 255, 255, 0.7);
+          font-size: 12px;
+          font-family: var(--font-sans);
+        }
+
+        .project-card-actions {
           display: flex;
+          gap: 16px;
+        }
+
+        .project-action-live,
+        .project-action-github {
+          display: inline-flex;
           align-items: center;
-          gap: 10px;
-          text-decoration: none;
-          font-weight: 600;
-          font-size: 0.95rem;
-          padding: 12px 20px;
-          border-radius: 10px;
-          border: 2px solid;
-          transition: all 0.3s ease;
-          flex: 1;
-          justify-content: center;
-          min-width: 140px;
+          gap: 7px;
+          font-size: 13px;
+          font-weight: 500;
+          color: rgba(255, 255, 255, 0.6);
+          transition: color 0.3s ease;
         }
-        
-        .live-link {
-          color: ${project.imageColor};
+
+        .project-action-live {
+          color: var(--fushia-light);
         }
-        
-        .live-link:hover {
-          background-color: ${project.imageColor}25 !important;
-          box-shadow: 0 5px 15px ${project.imageColor}30;
+
+        .project-card:hover .project-action-live {
+          color: var(--fushia);
         }
-        
-        .github-link {
+
+        .project-action-github:hover {
           color: var(--white);
-          background: rgba(255, 255, 255, 0.1);
-          border-color: rgba(255, 255, 255, 0.3);
-        }
-        
-        .github-link:hover {
-          background: rgba(255, 255, 255, 0.15) !important;
-          box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
-        }
-        
-        @media (max-width: 768px) {
-          .project-header {
-            padding: 20px;
-          }
-          
-          .project-content {
-            padding: 20px;
-          }
-          
-          .project-title {
-            font-size: 1.6rem;
-          }
-          
-          .project-meta {
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-          }
-          
-          .project-links {
-            flex-direction: column;
-          }
-          
-          .project-link {
-            width: 100%;
-          }
-        }
-        
-        @media (max-width: 576px) {
-          .project-link {
-            padding: 10px 16px;
-            font-size: 0.9rem;
-          }
         }
       `}</style>
-    </motion.div>
+    </motion.a>
   );
 };
 
@@ -347,17 +282,22 @@ ProjectCard.propTypes = {
   project: PropTypes.shape({
     id: PropTypes.number,
     title: PropTypes.string.isRequired,
+    tagline: PropTypes.string,
     description: PropTypes.string.isRequired,
     technologies: PropTypes.arrayOf(PropTypes.string),
     imageColor: PropTypes.string.isRequired,
+    image: PropTypes.any,
     liveLink: PropTypes.string,
     githubLink: PropTypes.string,
     status: PropTypes.string,
     icon: PropTypes.node,
     features: PropTypes.arrayOf(PropTypes.string),
     dbStatus: PropTypes.string,
-    projectType: PropTypes.string
-  }).isRequired
+    projectType: PropTypes.string,
+    type: PropTypes.string,
+    featured: PropTypes.bool
+  }).isRequired,
+  featured: PropTypes.bool
 };
 
 export default ProjectCard;

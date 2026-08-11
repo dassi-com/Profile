@@ -1,882 +1,681 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronRight, Code2 } from 'lucide-react';
-import kid from "../assets/me.png"
+import { Sparkles, ChevronDown, Github, ArrowRight, Target, Coffee, User, Download } from 'lucide-react';
+import kid from '../assets/me.png';
+
+const ROLES = ["Développeuse Full-Stack", "Créatrice d'expériences web", "Architecte d'applications", "Créatrice africaine du web"];
+const STATS = [
+  { icon: Target, label: "Expérience", value: "3+ ans" },
+  { icon: Coffee, label: "Projets livrés", value: "20+" },
+  { icon: User, label: "Localisation", value: "Yaoundé" }
+];
+const TECH = ["React JS", "Next.js", "TypeScript", "Node.js", "Express", "React Native", "PostgreSQL", "Prisma", "Supabase", "Firebase", "MySQL", "Tailwind CSS"];
+
+function useTypewriter(words) {
+  const [display, setDisplay] = useState("");
+  const [index, setIndex] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    if (!words.length) return;
+    const word = words[index];
+    let timer;
+
+    if (!deleting && display !== word) {
+      timer = setTimeout(() => setDisplay(word.slice(0, display.length + 1)), 60 + Math.random() * 40);
+    } else if (!deleting && display === word) {
+      timer = setTimeout(() => setDeleting(true), 2000);
+    } else if (deleting && display.length > 0) {
+      timer = setTimeout(() => setDisplay(word.slice(0, display.length - 1)), 30);
+    } else {
+      setDeleting(false);
+      setIndex((i) => (i + 1) % words.length);
+    }
+    return () => clearTimeout(timer);
+  }, [display, deleting, index, words]);
+
+  return display;
+}
+
+const container = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 4.2 } }
+};
+
+const item = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100, damping: 22 } }
+};
+
+const itemSlow = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+};
 
 const Hero = () => {
-  const floatingAnimation = {
-    y: [0, -6, 0],
-    transition: {
-      y: {
-        duration: 3,
-        repeat: Infinity,
-        repeatType: "reverse",
-        ease: "easeInOut"
-      }
-    }
-  };
-
-  // Bulles et étoiles plus visibles
-  const floatingElements = Array.from({ length: 20 }, (_, i) => ({
-    id: i,
-    size: Math.random() * 40 + 15, // Plus grandes
-    left: Math.random() * 100,
-    top: Math.random() * 100,
-    delay: Math.random() * 5,
-    duration: Math.random() * 15 + 15, // Plus lentes
-    isStar: Math.random() > 0.6,
-    opacity: Math.random() * 0.25 + 0.15, // Plus subtiles
-    blur: Math.random() * 1.5 + 0.5
-  }));
+  const typed = useTypewriter(ROLES);
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <section id="home" className="section hero-section">
-      {/* Bulles et étoiles flottantes VISIBLES */}
-      <div className="floating-background">
-        {floatingElements.map((element) => (
-          <motion.div
-            key={element.id}
-            className={`floating-element ${element.isStar ? 'star' : 'bubble'}`}
-            style={{
-              left: `${element.left}%`,
-              top: `${element.top}%`,
-              width: `${element.size}px`,
-              height: `${element.size}px`,
-              opacity: element.opacity,
-              filter: `blur(${element.blur}px)`
-            }}
-            animate={{
-              y: [0, -50, 0],
-              x: [0, element.isStar ? 20 : -20, 0],
-              rotate: element.isStar ? [0, 180, 360] : [0, 0, 0],
-              scale: [1, 1.1, 1]
-            }}
-            transition={{
-              y: {
-                duration: element.duration,
-                repeat: Infinity,
-                repeatType: "loop",
-                ease: "easeInOut"
-              },
-              x: {
-                duration: element.duration * 2,
-                repeat: Infinity,
-                repeatType: "loop",
-                ease: "easeInOut"
-              },
-              rotate: element.isStar ? {
-                duration: element.duration * 3,
-                repeat: Infinity,
-                ease: "linear"
-              } : {},
-              scale: {
-                duration: element.duration * 1.5,
-                repeat: Infinity,
-                repeatType: "reverse",
-                ease: "easeInOut"
-              }
-            }}
-          />
-        ))}
-        
-        {/* Quelques grosses bulles spéciales */}
-        <motion.div
-          className="floating-element big-bubble"
-          style={{
-            left: '10%',
-            top: '20%',
-            width: '80px',
-            height: '80px',
-            opacity: 0.25
-          }}
-          animate={{
-            y: [0, -80, 0],
-            scale: [1, 1.2, 1]
-          }}
-          transition={{
-            y: {
-              duration: 25,
-              repeat: Infinity,
-              repeatType: "loop",
-              ease: "easeInOut"
-            },
-            scale: {
-              duration: 20,
-              repeat: Infinity,
-              repeatType: "reverse",
-              ease: "easeInOut"
-            }
-          }}
-        />
-        
-        <motion.div
-          className="floating-element big-bubble"
-          style={{
-            right: '15%',
-            bottom: '30%',
-            width: '60px',
-            height: '60px',
-            opacity: 0.3
-          }}
-          animate={{
-            y: [0, -60, 0],
-            scale: [1, 1.3, 1]
-          }}
-          transition={{
-            y: {
-              duration: 20,
-              repeat: Infinity,
-              repeatType: "loop",
-              ease: "easeInOut",
-              delay: 5
-            },
-            scale: {
-              duration: 15,
-              repeat: Infinity,
-              repeatType: "reverse",
-              ease: "easeInOut"
-            }
-          }}
-        />
-        
-        {/* Grosses étoiles brillantes */}
-        <motion.div
-          className="floating-element big-star"
-          style={{
-            left: '5%',
-            bottom: '15%',
-            width: '30px',
-            height: '30px',
-            opacity: 0.4
-          }}
-          animate={{
-            y: [0, -40, 0],
-            rotate: [0, 360],
-            scale: [1, 1.5, 1]
-          }}
-          transition={{
-            y: {
-              duration: 18,
-              repeat: Infinity,
-              repeatType: "loop",
-              ease: "easeInOut"
-            },
-            rotate: {
-              duration: 10,
-              repeat: Infinity,
-              ease: "linear"
-            },
-            scale: {
-              duration: 12,
-              repeat: Infinity,
-              repeatType: "reverse",
-              ease: "easeInOut"
-            }
-          }}
-        />
-        
-        <motion.div
-          className="floating-element big-star"
-          style={{
-            right: '8%',
-            top: '10%',
-            width: '25px',
-            height: '25px',
-            opacity: 0.35
-          }}
-          animate={{
-            y: [0, -35, 0],
-            rotate: [0, -360],
-            scale: [1, 1.4, 1]
-          }}
-          transition={{
-            y: {
-              duration: 22,
-              repeat: Infinity,
-              repeatType: "loop",
-              ease: "easeInOut",
-              delay: 3
-            },
-            rotate: {
-              duration: 8,
-              repeat: Infinity,
-              ease: "linear"
-            },
-            scale: {
-              duration: 14,
-              repeat: Infinity,
-              repeatType: "reverse",
-              ease: "easeInOut"
-            }
-          }}
-        />
+    <section id="hero" className="hero-section">
+      {/* Fond aurora */}
+      <div className="hero-bg">
+        <div className="hero-aurora" />
+        <div className="hero-blob hero-blob-1" />
+        <div className="hero-blob hero-blob-2" />
+        <div className="hero-blob hero-blob-3" />
+        <div className="hero-grid" />
       </div>
 
-      <div className="container">
-        <div className="hero-content">
-          <motion.div 
-            className="hero-text"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <motion.div 
-              className="name-presentation"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <div className="greeting">Bonjour, je suis</div>
-              <h1 className="name">
-                <span className="first-name">Dorlane</span>
-                <span className="last-name">Dassi</span>
-              </h1>
+      <div className="hero-inner">
+        <motion.div className="hero-layout" variants={container} initial="hidden" animate="show">
+          <div className="hero-left">
+            <motion.div variants={item} className="hero-badge">
+              <span className="hero-status-dot">
+                <span className="hero-status-ping" />
+                <span className="hero-status-core" />
+              </span>
+              <span className="hero-status-text">Disponible</span>
             </motion.div>
-            
-            <motion.div 
-              className="badge"
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              whileHover={{ scale: 1.05 }}
-            >
-              <Code2 size={16} />
-              <span>Développeuse Full-Stack</span>
+
+            <motion.div variants={itemSlow} className="hero-code-line">
+              <span className="hero-code-dollar">$</span>
+              <span className="hero-code-whoami">whoami</span>
+              <span className="hero-code-cursor">▍</span>
             </motion.div>
-            
-            <h2 className="hero-title">
-              Je transforme vos idées en
-              <span className="highlight"> expériences digitales</span>
-              <br />exceptionnelles
-            </h2>
-            
-            <p className="hero-description">
-              Passionn&eacute;e par la cr&eacute;ation d&rsquo;interfaces modernes et performantes, 
-              je combine design et technologie pour donner vie à vos projets web.
-               Sp&eacute;cialis&eacute;e en <strong>Full-Stack</strong> avec React JS, Node.js et les bases de données.
-            </p>
-            
-            <div className="hero-buttons">
-              <motion.a 
-                href="#about" 
-                className="btn btn-outline"
-                whileHover={{ scale: 1.05, backgroundColor: "rgba(224, 106, 224, 0.1)" }}
-                whileTap={{ scale: 0.95 }}
+
+            <motion.h1 className="hero-name" variants={itemSlow}>
+              <span className="hero-first">Dorlane</span>
+              <span className="hero-last">Dassi</span>
+            </motion.h1>
+
+            <motion.div variants={item} className="hero-typewrap">
+              <span className="hero-typed">{typed}</span>
+              <span className="hero-typed-cursor">▍</span>
+            </motion.div>
+
+            <motion.p variants={item} className="hero-desc">
+              Développeuse full-stack basée à Yaoundé, passionnée par la création d&apos;expériences
+              numériques immersives et performantes. Je transforme vos idées en{" "}
+              <strong>applications web complètes</strong> — du frontend React au backend Node.js.
+            </motion.p>
+
+            <motion.div variants={item} className="hero-ctas">
+              <motion.button
+                onClick={() => scrollTo('projects')}
+                className="btn hero-cta-primary"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
               >
-                En savoir plus sur moi
-              </motion.a>
-              <motion.a 
-                href="#projects" 
-                className="btn"
-                whileHover={{ scale: 1.05, boxShadow: "0 15px 30px rgba(224, 106, 224, 0.3)" }}
-                whileTap={{ scale: 0.95 }}
+                <Sparkles size={18} />
+                Voir mes projets
+              </motion.button>
+
+              <a
+                href="https://github.com/dassi-com"
+                target="_blank"
+                rel="noreferrer"
+                className="hero-cta-ghost"
               >
-                Voir mes projets <ChevronRight size={20} />
+                <Github size={18} />
+                <span>GitHub</span>
+              </a>
+
+              <motion.a
+                href="/CV_Dorlane_Dassi.pdf"
+                download
+                className="hero-cta-ghost"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <Download size={16} />
+                <span>CV</span>
               </motion.a>
-            </div>
-          </motion.div>
-          
-          <div className="hero-visual">
-            <motion.div 
-              className="image-wrapper"
-              animate={floatingAnimation}
-              style={{ 
-                overflow: 'hidden',
-                position: 'relative'
-              }}
-            >
-              <div className="image-container">
-                <div className="image-frame">
-                  <div className="image-overlay"></div>
-                  
-                  <img 
-                    src={kid} 
-                    alt="Dorlane Dassi - Développeuse Full-Stack" 
-                    className="profile-image"
-                  />
-                  
-                  <div className="transition-effect"></div>
-                </div>
-                
-                <div className="decorative-element element-1"></div>
-                <div className="decorative-element element-2"></div>
-              </div>
+
+              <button onClick={() => scrollTo('contact')} className="hero-cta-link">
+                <span>Contact</span>
+                <ArrowRight size={15} />
+              </button>
+            </motion.div>
+
+            <motion.div variants={item} className="hero-stats">
+              {STATS.map((stat, i) => (
+                <motion.div
+                  key={i}
+                  className="hero-stat"
+                  whileHover={{ y: -4, scale: 1.02 }}
+                >
+                  <div className="hero-stat-icon">
+                    <stat.icon size={16} />
+                  </div>
+                  <div>
+                    <div className="hero-stat-value">{stat.value}</div>
+                    <div className="hero-stat-label">{stat.label}</div>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            <motion.div variants={item} className="hero-tech">
+              {TECH.map((t) => (
+                <motion.span key={t} whileHover={{ scale: 1.05, y: -2 }}>
+                  {t}
+                </motion.span>
+              ))}
             </motion.div>
           </div>
-        </div>
+
+          <motion.div
+            className="hero-right"
+            variants={{ hidden: { opacity: 0, scale: 0.92, x: 40 }, show: { opacity: 1, scale: 1, x: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 4.4 } } }}
+          >
+            <div className="hero-portrait-glow" />
+            <div className="hero-portrait-glow-2" />
+
+            <motion.div
+              className="hero-portrait"
+              animate={{ y: [0, -12, 0] }}
+              transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
+            >
+              <div className="hero-portrait-frame">
+                <div className="hero-portrait-shine" />
+                <img src={kid} alt="Dorlane Dassi — Développeuse Full-Stack" className="hero-img" />
+              </div>
+
+              <motion.div
+                className="hero-float-badge hero-float-badge-1"
+                animate={{ y: [0, -8, 0], rotate: [0, 3, 0] }}
+                transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut', delay: 0.5 }}
+              >
+                <div className="hero-float-icon"><Target size={16} /></div>
+                <span className="hero-float-value">20+</span>
+              </motion.div>
+
+              <motion.div
+                className="hero-float-badge hero-float-badge-2"
+                animate={{ y: [0, 8, 0] }}
+                transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut', delay: 1 }}
+              >
+                <span className="hero-float-dot" />
+                <span className="hero-float-text">Open to work</span>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </div>
-      
+
+      <motion.div
+        className="hero-scroll"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 6, duration: 1 }}
+      >
+        <span>Scroll</span>
+        <motion.div animate={{ y: [0, 6, 0] }} transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}>
+          <ChevronDown size={16} />
+        </motion.div>
+      </motion.div>
+
       <style>{`
         .hero-section {
-          padding-top: 120px;
-          padding-bottom: 80px;
-          overflow: hidden;
           position: relative;
-          background-color: var(--black);
           min-height: 100vh;
           display: flex;
           align-items: center;
-        }
-        
-        .floating-background {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          pointer-events: none;
-          z-index: 1;
           overflow: hidden;
+          background: var(--deep-space);
         }
-        
-        .floating-element {
+
+        .hero-bg {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+
+        .hero-aurora {
+          position: absolute;
+          inset: 0;
+          opacity: 0.4;
+          animation: aurora 16s ease-in-out infinite;
+          background:
+            radial-gradient(ellipse 80% 55% at 0% 15%, rgba(224, 106, 224, 0.12), transparent 60%),
+            radial-gradient(ellipse 55% 45% at 100% 85%, rgba(181, 74, 181, 0.18), transparent 60%),
+            radial-gradient(ellipse 50% 50% at 50% 50%, rgba(120, 40, 140, 0.12), transparent 60%);
+          background-size: 200% 200%;
+        }
+
+        .hero-blob {
           position: absolute;
           border-radius: 50%;
-          pointer-events: none;
+          filter: blur(120px);
+          mix-blend-mode: screen;
+          animation: blob 18s ease-in-out infinite;
         }
-        
-        .floating-element.bubble {
-          background: radial-gradient(
-            circle at 30% 30%,
-            rgba(224, 106, 224, 0.35) 0%,
-            rgba(207, 143, 207, 0.2) 40%,
-            rgba(224, 106, 224, 0.08) 70%,
-            transparent 100%
-          );
-          border: 2px solid rgba(224, 106, 224, 0.4);
-          box-shadow: 
-            0 0 30px rgba(224, 106, 224, 0.3),
-            0 0 60px rgba(207, 143, 207, 0.15),
-            inset 0 0 20px rgba(255, 255, 255, 0.05);
-        }
-        
-        .floating-element.big-bubble {
-          background: radial-gradient(
-            circle at 30% 30%,
-            rgba(224, 106, 224, 0.25) 0%,
-            rgba(207, 143, 207, 0.15) 40%,
-            rgba(224, 106, 224, 0.08) 70%,
-            transparent 100%
-          );
-          border: 3px solid rgba(224, 106, 224, 0.3);
-          box-shadow: 
-            0 0 50px rgba(224, 106, 224, 0.2),
-            0 0 100px rgba(207, 143, 207, 0.1),
-            inset 0 0 30px rgba(255, 255, 255, 0.05);
-        }
-        
-        .floating-element.star {
-          background: transparent;
-          border: none;
-          position: relative;
-        }
-        
-        .floating-element.star::before,
-        .floating-element.star::after {
-          content: '';
+        .hero-blob-1 { top: -15%; left: -8%; width: 45vw; height: 45vw; background: rgba(224, 106, 224, 0.18); }
+        .hero-blob-2 { bottom: -12%; right: -8%; width: 38vw; height: 38vw; background: rgba(181, 74, 181, 0.12); animation-delay: 2.5s; }
+        .hero-blob-3 { top: 35%; left: 55%; width: 25vw; height: 25vw; background: rgba(207, 143, 207, 0.08); animation-delay: 5s; }
+
+        .hero-grid {
           position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          background: rgba(224, 106, 224, 0.45);
-          box-shadow: 0 0 15px rgba(224, 106, 224, 0.6);
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+          background-size: 72px 72px;
+          mask-image: radial-gradient(ellipse at 40% 50%, black 30%, transparent 75%);
+          -webkit-mask-image: radial-gradient(ellipse at 40% 50%, black 30%, transparent 75%);
         }
-        
-        .floating-element.star::before {
-          width: 100%;
-          height: 4px;
-          border-radius: 2px;
-        }
-        
-        .floating-element.star::after {
-          width: 4px;
-          height: 100%;
-          border-radius: 2px;
-        }
-        
-        .floating-element.big-star {
-          background: transparent;
-          border: none;
+
+        .hero-inner {
           position: relative;
-        }
-        
-        .floating-element.big-star::before,
-        .floating-element.big-star::after {
-          content: '';
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          background: rgba(224, 106, 224, 0.55);
-          box-shadow: 
-            0 0 20px rgba(224, 106, 224, 0.7),
-            0 0 40px rgba(207, 143, 207, 0.35);
-        }
-        
-        .floating-element.big-star::before {
+          z-index: 10;
           width: 100%;
-          height: 6px;
-          border-radius: 3px;
+          padding: 140px 6vw 100px;
+          max-width: 1400px;
+          margin: 0 auto;
         }
-        
-        .floating-element.big-star::after {
-          width: 6px;
-          height: 100%;
-          border-radius: 3px;
-        }
-        
-        /* Variations de couleurs pour certaines bulles */
-        .floating-element:nth-child(3n) {
-          background: radial-gradient(
-            circle at 30% 30%,
-            rgba(207, 143, 207, 0.4) 0%,
-            rgba(214, 160, 214, 0.25) 40%,
-            rgba(207, 143, 207, 0.12) 70%,
-            transparent 100%
-          );
-          border-color: rgba(207, 143, 207, 0.45);
-          box-shadow: 
-            0 0 35px rgba(207, 143, 207, 0.35),
-            0 0 70px rgba(214, 160, 214, 0.2),
-            inset 0 0 25px rgba(255, 255, 255, 0.1);
-        }
-        
-        .floating-element:nth-child(5n) {
-          background: radial-gradient(
-            circle at 30% 30%,
-            rgba(181, 74, 181, 0.4) 0%,
-            rgba(200, 90, 200, 0.25) 40%,
-            rgba(181, 74, 181, 0.12) 70%,
-            transparent 100%
-          );
-          border-color: rgba(181, 74, 181, 0.45);
-          box-shadow: 
-            0 0 40px rgba(181, 74, 181, 0.35),
-            0 0 80px rgba(200, 90, 200, 0.2),
-            inset 0 0 20px rgba(255, 255, 255, 0.1);
-        }
-        
-        /* Brillance pulsante pour certaines étoiles */
-        .floating-element.star:nth-child(7n) {
-          animation: star-pulse 3s ease-in-out infinite;
-        }
-        
-        @keyframes star-pulse {
-          0%, 100% {
-            opacity: 0.3;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 0.8;
-            transform: scale(1.2);
-          }
-        }
-        
-        .hero-content {
+
+        .hero-layout {
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: 1fr 440px;
           gap: 60px;
           align-items: center;
+        }
+
+        .hero-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 8px 16px;
+          border-radius: 999px;
+          border: 1px solid rgba(224, 106, 224, 0.2);
+          background: rgba(224, 106, 224, 0.04);
+          backdrop-filter: blur(12px);
+          margin-bottom: 24px;
+        }
+
+        .hero-status-dot {
           position: relative;
-          z-index: 2;
+          width: 10px;
+          height: 10px;
+          display: flex;
         }
-        
-        .name-presentation {
-          margin-bottom: 30px;
+        .hero-status-ping {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+          background: #22c55e;
+          opacity: 0.75;
+          animation: ping-anim 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
         }
-        
-        .greeting {
-          font-size: 1.3rem;
-          color: var(--gray);
-          margin-bottom: 10px;
-          font-weight: 300;
+        .hero-status-core {
+          position: relative;
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: #22c55e;
+          box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
         }
-        
-        .name {
-          font-size: 4.5rem;
+        @keyframes ping-anim {
+          75%, 100% { transform: scale(2.2); opacity: 0; }
+        }
+
+        .hero-status-text {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 3px;
+          text-transform: uppercase;
+          color: rgba(224, 106, 224, 0.9);
+        }
+
+        .hero-code-line {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-family: var(--font-mono);
+          font-size: 13px;
+          color: rgba(255, 255, 255, 0.3);
+          margin-bottom: 12px;
+        }
+        .hero-code-dollar { color: rgba(224, 106, 224, 0.6); }
+        .hero-code-whoami { color: rgba(255, 255, 255, 0.4); }
+        .hero-code-cursor {
+          color: rgba(224, 106, 224, 0.6);
+          animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0; }
+        }
+
+        .hero-name {
           font-weight: 800;
-          line-height: 1;
-          margin: 0;
+          line-height: 0.95;
+          letter-spacing: -0.03em;
+          font-size: clamp(52px, 9vw, 96px);
+          margin-bottom: 12px;
           display: flex;
           flex-direction: column;
-          gap: 5px;
         }
-        
-        .first-name {
-          color: var(--white);
-          text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-        }
-        
-        .last-name {
-          color: var(--fushia);
+        .hero-first { color: var(--white); }
+        .hero-last {
           background: linear-gradient(90deg, var(--fushia), var(--fushia-light));
           -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
           background-clip: text;
+          -webkit-text-fill-color: transparent;
         }
-        
-        .badge {
+
+        .hero-typewrap {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          font-weight: 600;
+          font-size: clamp(18px, 3.5vw, 30px);
+          color: rgba(255, 255, 255, 0.85);
+          min-height: 44px;
+          margin-bottom: 18px;
+        }
+        .hero-typed-cursor {
+          width: 3px;
+          height: 1.1em;
+          background: rgba(224, 106, 224, 0.8);
+          animation: blink 1s step-end infinite;
+        }
+
+        .hero-desc {
+          font-size: 16px;
+          line-height: 1.9;
+          color: rgba(255, 255, 255, 0.5);
+          margin-bottom: 36px;
+          max-width: 560px;
+        }
+        .hero-desc strong {
+          color: var(--fushia-light);
+          font-weight: 600;
+        }
+
+        .hero-ctas {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 16px;
+          margin-bottom: 40px;
+        }
+
+        .hero-cta-primary {
+          position: relative;
+          overflow: hidden;
+          box-shadow: 0 8px 32px rgba(224, 106, 224, 0.25);
+        }
+        .hero-cta-primary:hover {
+          box-shadow: 0 12px 48px rgba(224, 106, 224, 0.4);
+        }
+
+        .hero-cta-ghost {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 24px;
+          border-radius: 14px;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          background: rgba(255, 255, 255, 0.02);
+          color: rgba(255, 255, 255, 0.6);
+          font-family: var(--font-sans);
+          font-size: 14px;
+          font-weight: 500;
+          text-decoration: none;
+          transition: all 0.3s ease;
+        }
+        .hero-cta-ghost:hover {
+          color: var(--white);
+          border-color: rgba(255, 255, 255, 0.2);
+          background: rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-cta-link {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          background: rgba(224, 106, 224, 0.08);
-          color: var(--fushia);
-          padding: 10px 20px;
-          border-radius: 30px;
-          font-size: 1rem;
+          background: none;
+          border: none;
+          cursor: pointer;
+          font-family: var(--font-sans);
+          font-size: 14px;
           font-weight: 500;
-          margin-bottom: 30px;
-          border: 1px solid rgba(224, 106, 224, 0.15);
-          max-width: fit-content;
-          backdrop-filter: blur(10px);
+          color: rgba(255, 255, 255, 0.4);
+          transition: color 0.3s ease;
         }
-        
-        .hero-title {
-          font-size: 2.8rem;
-          font-weight: 700;
-          line-height: 1.2;
-          margin-bottom: 25px;
-        }
-        
-        .hero-title .highlight {
+        .hero-cta-link:hover {
           color: var(--fushia);
         }
-        
-        .hero-description {
-          font-size: 1.2rem;
-          color: var(--gray);
-          line-height: 1.7;
-          margin-bottom: 40px;
-          max-width: 90%;
-        }
-        
-        .hero-buttons {
+
+        .hero-stats {
           display: flex;
-          gap: 20px;
           flex-wrap: wrap;
+          gap: 16px;
+          margin-bottom: 28px;
         }
-        
-        .hero-visual {
+
+        .hero-stat {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          padding: 16px 20px;
+          border-radius: 16px;
+          background: rgba(255, 255, 255, 0.02);
+          border: 1px solid rgba(255, 255, 255, 0.06);
+          cursor: default;
+          transition: all 0.3s ease;
+          flex: 1;
+          min-width: 140px;
+        }
+
+        .hero-stat-icon {
+          padding: 9px;
+          border-radius: 10px;
+          background: linear-gradient(135deg, rgba(224, 106, 224, 0.15), rgba(181, 74, 181, 0.1));
+          color: var(--fushia);
+          display: flex;
+        }
+
+        .hero-stat-value {
+          font-weight: 700;
+          font-size: 20px;
+          color: var(--white);
+          line-height: 1.2;
+        }
+
+        .hero-stat-label {
+          font-family: var(--font-mono);
+          font-size: 10px;
+          color: rgba(255, 255, 255, 0.35);
+          letter-spacing: 2px;
+          text-transform: uppercase;
+        }
+
+        .hero-tech {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .hero-tech span {
+          padding: 8px 12px;
+          font-family: var(--font-mono);
+          font-size: 11px;
+          color: rgba(255, 255, 255, 0.35);
+          background: rgba(255, 255, 255, 0.02);
+          border: 1px solid rgba(255, 255, 255, 0.04);
+          border-radius: 8px;
+          cursor: default;
+          transition: all 0.3s ease;
+        }
+        .hero-tech span:hover {
+          color: var(--fushia-light);
+          border-color: rgba(224, 106, 224, 0.3);
+          background: rgba(224, 106, 224, 0.06);
+        }
+
+        .hero-right {
           position: relative;
-          z-index: 2;
-          height: fit-content;
-          padding: 15px 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
-        
-        .image-wrapper {
-          position: relative;
-          will-change: transform;
+
+        .hero-portrait-glow {
+          position: absolute;
+          width: 500px;
+          height: 500px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, rgba(224, 106, 224, 0.12), rgba(181, 74, 181, 0.08), rgba(120, 40, 140, 0.15));
+          filter: blur(120px);
+          animation: blob 20s ease-in-out infinite;
         }
-        
-        .image-container {
-          position: relative;
-          width: 100%;
-          max-width: 420px;
-          margin: 0 auto;
+        .hero-portrait-glow-2 {
+          position: absolute;
+          width: 320px;
+          height: 320px;
+          border-radius: 50%;
+          background: rgba(224, 106, 224, 0.08);
+          filter: blur(90px);
+          animation: blob 20s ease-in-out infinite;
+          animation-delay: 3.5s;
         }
-        
-        .image-frame {
-          position: relative;
-          border-radius: 24px;
-          overflow: hidden;
-          box-shadow: 
-            0 20px 40px rgba(0, 0, 0, 0.4),
-            0 8px 25px rgba(224, 106, 224, 0.18);
-          border: 1px solid rgba(224, 106, 224, 0.25);
-          border-top-left-radius: 38px;
-          border-bottom-right-radius: 38px;
-          border-top-right-radius: 18px;
-          border-bottom-left-radius: 18px;
-          background: transparent;
-          padding: 10px;
-          transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .profile-image {
-          width: 100%;
-          height: auto;
-          display: block;
-          border-radius: 14px;
-          border-top-left-radius: 28px;
-          border-bottom-right-radius: 28px;
-          border-top-right-radius: 12px;
-          border-bottom-left-radius: 12px;
+
+        .hero-portrait {
           position: relative;
           z-index: 1;
-          filter: brightness(1.1) contrast(1.05);
-          transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-          transform: scale(1);
         }
-        
-        .image-overlay {
-          position: absolute;
-          top: 10px;
-          left: 10px;
-          right: 10px;
-          bottom: 10px;
-          background: linear-gradient(
-            135deg,
-            rgba(15, 30, 55, 0.4) 0%,
-            rgba(25, 50, 90, 0.3) 50%,
-            rgba(35, 70, 130, 0.15) 100%
-          );
-          z-index: 2;
-          border-radius: inherit;
-          mix-blend-mode: overlay;
-          pointer-events: none;
-          opacity: 0.6;
-          transition: opacity 0.5s ease;
+
+        .hero-portrait-frame {
+          position: relative;
+          width: 380px;
+          height: 460px;
+          border-radius: 32px;
+          overflow: hidden;
+          border: 1px solid rgba(255, 255, 255, 0.06);
+          box-shadow: 0 30px 100px rgba(0, 0, 0, 0.6);
         }
-        
-        .transition-effect {
-          position: absolute;
-          top: 0;
-          left: -100%;
+
+        .hero-img {
           width: 100%;
           height: 100%;
-          background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.03),
-            transparent
-          );
-          z-index: 3;
-          pointer-events: none;
-          transition: left 0.8s ease;
-          border-radius: inherit;
+          object-fit: cover;
+          transform: scale(1.05);
+          transition: transform 0.7s ease;
         }
-        
-        .image-frame:hover .transition-effect {
-          left: 100%;
+        .hero-portrait-frame:hover .hero-img {
+          transform: scale(1);
         }
-        
-        .image-frame:hover {
-          transform: translateY(-5px);
-          box-shadow: 
-            0 25px 50px rgba(0, 0, 0, 0.5),
-            0 12px 35px rgba(224, 106, 224, 0.25);
-          border-color: rgba(224, 106, 224, 0.35);
-        }
-        
-        .image-frame:hover .profile-image {
-          transform: scale(1.02);
-          filter: brightness(1.12) contrast(1.08);
-        }
-        
-        .image-frame:hover .image-overlay {
-          opacity: 0.5;
-        }
-        
-        .decorative-element {
+
+        .hero-portrait-shine {
           position: absolute;
-          border-radius: 50%;
-          background: var(--fushia);
+          inset: 0;
+          background: linear-gradient(to top, rgba(10, 10, 10, 0.8), transparent 60%);
+          z-index: 2;
+        }
+
+        .hero-float-badge {
+          position: absolute;
+          padding: 14px 18px;
+          border-radius: 16px;
+          border: 1px solid rgba(255, 255, 255, 0.06);
+          background: rgba(255, 255, 255, 0.04);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+          display: flex;
+          align-items: center;
+          gap: 10px;
           z-index: 3;
-          filter: blur(0.5px);
-          opacity: 0.4;
-          animation: float-smooth 6s ease-in-out infinite;
         }
-        
-        .element-1 {
-          width: 12px;
-          height: 12px;
-          top: -15px;
-          right: 20px;
-          animation-delay: 0s;
+
+        .hero-float-badge-1 {
+          top: -16px;
+          right: -16px;
         }
-        
-        .element-2 {
-          width: 8px;
-          height: 8px;
-          bottom: 30px;
-          left: -10px;
-          background: var(--fushia-light);
-          animation-delay: 2s;
+        .hero-float-icon {
+          width: 32px;
+          height: 32px;
+          border-radius: 10px;
+          background: rgba(224, 106, 224, 0.15);
+          color: var(--fushia);
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
-        
-        @keyframes float-smooth {
-          0%, 100% {
-            transform: translateY(0) translateX(0) scale(1);
-            opacity: 0.3;
-          }
-          25% {
-            transform: translateY(-8px) translateX(4px) scale(1.1);
-            opacity: 0.5;
-          }
-          50% {
-            transform: translateY(-4px) translateX(-2px) scale(0.95);
-            opacity: 0.4;
-          }
-          75% {
-            transform: translateY(-12px) translateX(2px) scale(1.05);
-            opacity: 0.6;
-          }
+        .hero-float-value {
+          font-weight: 700;
+          font-size: 18px;
+          color: var(--white);
         }
-        
-        @keyframes gentle-wave {
-          0%, 100% {
-            box-shadow: 
-              0 20px 40px rgba(0, 0, 0, 0.4),
-              0 8px 25px rgba(224, 106, 224, 0.18);
-          }
-          50% {
-            box-shadow: 
-              0 22px 44px rgba(0, 0, 0, 0.45),
-              0 10px 30px rgba(224, 106, 224, 0.22);
-          }
+
+        .hero-float-badge-2 {
+          bottom: -14px;
+          left: -20px;
         }
-        
-        .image-frame {
-          animation: gentle-wave 8s ease-in-out infinite;
+        .hero-float-dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: #22c55e;
+          box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
         }
-        
-        /* ===== RESPONSIVE DESIGN ===== */
-        
+        .hero-float-text {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          color: rgba(255, 255, 255, 0.5);
+          white-space: nowrap;
+        }
+
+        .hero-scroll {
+          position: absolute;
+          bottom: 24px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 10;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 6px;
+        }
+        .hero-scroll span {
+          font-family: var(--font-mono);
+          font-size: 10px;
+          letter-spacing: 4px;
+          text-transform: uppercase;
+          color: rgba(255, 255, 255, 0.15);
+        }
+        .hero-scroll svg {
+          color: rgba(255, 255, 255, 0.15);
+        }
+
         @media (max-width: 1024px) {
-          .name {
-            font-size: 3.8rem;
-          }
-          
-          .hero-title {
-            font-size: 2.4rem;
-          }
-          
-          .hero-description {
-            font-size: 1.1rem;
-          }
-          
-          .image-container {
-            max-width: 380px;
-          }
-          
-          /* Réduire légèrement les bulles sur tablette */
-          .floating-element {
-            width: 70% !important;
-            height: 70% !important;
-          }
-          
-          .floating-element.big-bubble {
-            width: 50px !important;
-            height: 50px !important;
-          }
-          
-          .floating-element.big-star {
-            width: 20px !important;
-            height: 20px !important;
-          }
-        }
-        
-        @media (max-width: 768px) {
-          .hero-section {
-            padding-top: 100px;
-            padding-bottom: 60px;
-            min-height: auto;
-          }
-          
-          .hero-content {
+          .hero-layout {
             grid-template-columns: 1fr;
-            gap: 50px;
+            gap: 40px;
           }
-          
-          .hero-text {
-            text-align: center;
-          }
-          
-          .name-presentation {
-            text-align: center;
-          }
-          
-          .name {
-            font-size: 3rem;
-            align-items: center;
-          }
-          
-          .greeting {
-            font-size: 1.1rem;
-          }
-          
-          .badge {
-            margin: 0 auto 30px;
-          }
-          
-          .hero-title {
-            font-size: 1.9rem;
-            text-align: center;
-          }
-          
-          .hero-description {
-            font-size: 1rem;
-            max-width: 100%;
-            text-align: center;
-            margin-left: auto;
-            margin-right: auto;
-          }
-          
-          .hero-buttons {
-            justify-content: center;
-          }
-          
-          .hero-visual {
-            order: -1;
-            max-width: 380px;
-            margin: 0 auto;
-          }
-          
-          .image-container {
-            max-width: 100%;
-          }
-          
-          /* Masquer la plupart des bulles sur mobile */
-          .floating-element {
+          .hero-right {
             display: none;
-          }
-          
-          /* Garder seulement les grosses bulles */
-          .floating-element.big-bubble,
-          .floating-element.big-star {
-            display: block;
           }
         }
-        
-        @media (max-width: 576px) {
-          .name {
-            font-size: 2.5rem;
+
+        @media (max-width: 768px) {
+          .hero-inner {
+            padding: 120px 20px 80px;
           }
-          
-          .hero-title {
-            font-size: 1.7rem;
-          }
-          
-          .hero-description {
-            font-size: 0.95rem;
-          }
-          
-          .hero-buttons {
+          .hero-stats {
             flex-direction: column;
-            align-items: center;
           }
-          
-          .hero-buttons .btn {
+          .hero-ctas {
+            flex-direction: column;
+            align-items: stretch;
+          }
+          .hero-ctas .btn, .hero-cta-ghost, .hero-cta-link {
             width: 100%;
-            max-width: 280px;
-          }
-          
-          .image-frame {
-            border-top-left-radius: 26px;
-            border-bottom-right-radius: 26px;
-            border-top-right-radius: 14px;
-            border-bottom-left-radius: 14px;
-            padding: 8px;
-          }
-          
-          .profile-image {
-            border-top-left-radius: 18px;
-            border-bottom-right-radius: 18px;
-            border-top-right-radius: 10px;
-            border-bottom-left-radius: 10px;
-          }
-          
-          .decorative-element {
-            display: none;
+            justify-content: center;
           }
         }
       `}</style>

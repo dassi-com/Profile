@@ -1,435 +1,312 @@
-
 import { motion } from 'framer-motion';
-import { 
-
-  Sparkles,
-  Code,
-  Database,
-  Coffee
-} from 'lucide-react';
+import { Sparkles, Code, Database, Coffee, Heart } from 'lucide-react';
 
 const About = () => {
   const passions = [
     {
-      icon: <Code />,
+      icon: <Code size={20} />,
       title: "Code Élégant",
       description: "J'écris du code propre, maintenable et performant qui respecte les meilleures pratiques."
     },
     {
-      icon: <Sparkles />,
+      icon: <Sparkles size={20} />,
       title: "Design Moderne",
       description: "Je crée des interfaces qui allient beauté, simplicité et expérience utilisateur exceptionnelle."
     },
     {
-      icon: <Database />,
+      icon: <Database size={20} />,
       title: "Data Intelligence",
-      description: "Je choisis la bonne base de données pour chaque projet : Firebase, MySQL ou SQLite."
+      description: "Je choisis la bonne base de données pour chaque projet : PostgreSQL, Supabase, Firebase ou MySQL."
     }
   ];
 
   const stats = [
-    { value: "50+", label: "Projets réalisés" },
+    { value: "20+", label: "Projets réalisés" },
     { value: "3+", label: "Années d'expérience" },
     { value: "100%", label: "Satisfaction client" }
   ];
 
+  const listVariants = {
+    hidden: { opacity: 0 },
+    show: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 4.2 } }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100, damping: 20 } }
+  };
+
   return (
-    <section id="about" className="section about-section">
-      <div className="container">
-        <motion.div 
-          className="section-header"
-          initial={{ opacity: 0, y: 30 }}
+    <section id="about" className="about-section section-pad">
+      <div className="container-md">
+        <motion.div
+          className="about-head"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">À propos de moi</h2>
-          <p className="section-subtitle">
-            Passion, créativité et expertise technique
-          </p>
+          <span className="label-mono">À propos</span>
+          <h2 className="section-title">
+            Qui <span className="gradient-text">suis-je</span> ?
+          </h2>
         </motion.div>
-        
-        <div className="about-content">
-          <motion.div 
+
+        <div className="about-grid">
+          <motion.div
             className="about-text"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6 }}
           >
-            <h3 className="about-title">
-              Bonjour, je suis Dorlane Dassi
-              <span className="title-underline"></span>
-            </h3>
-            
-            <p className="about-paragraph">
-              D&eacute;veloppeuse <strong>Full-Stack</strong> avec une double expertise : <strong>React JS</strong> 
+            <h3 className="about-subtitle">Bonjour, je suis Dorlane Dassi</h3>
+
+            <p className="about-para">
+              Développeuse <strong>Full-Stack</strong> avec une double expertise : <strong>React JS</strong> / <strong>Next.js</strong>
               pour des interfaces modernes et performantes, et <strong>Node.js</strong> pour des backends robustes.
+              Je développe aussi des <strong>applications mobiles</strong> avec React Native et Expo.
             </p>
-            
-            <p className="about-paragraph">
-              Je conçois des applications <strong>complètes</strong> du frontend au backend, avec une solide maîtrise des 
-              bases de données (<strong>Firebase, MySQL, SQLite</strong>) pour offrir une expérience exceptionnelle.
+
+            <p className="about-para">
+              Je conçois des applications <strong>complètes</strong> du frontend au backend, avec une solide maîtrise des
+              bases de données (<strong>PostgreSQL, Supabase, Firebase, MySQL</strong>) et des ORM comme
+              <strong> Prisma</strong>, pour offrir une expérience exceptionnelle.
             </p>
-            
-            <p className="about-paragraph">
-              Mon approche allie <strong>design élégant</strong> et <strong>performance technique</strong>, 
+
+            <p className="about-para">
+              Mon approche allie <strong>design élégant</strong> et <strong>performance technique</strong>,
               avec une attention particulière aux détails qui font la différence.
             </p>
-            
-            <motion.div 
-              className="stats-simple"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+
+            <motion.div
+              className="about-stats"
+              variants={listVariants}
+              initial="hidden"
+              whileInView="show"
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
             >
               {stats.map((stat, index) => (
-                <div key={index} className="stat-item">
-                  <div className="stat-value">{stat.value}</div>
-                  <div className="stat-label">{stat.label}</div>
-                </div>
+                <motion.div key={index} variants={item} className="about-stat">
+                  <div className="about-stat-value">{stat.value}</div>
+                  <div className="about-stat-label">{stat.label}</div>
+                </motion.div>
               ))}
             </motion.div>
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             className="about-passions"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3 className="passions-title">
-              Ce qui m&rsquo;anime
-              <span className="title-underline"></span>
-            </h3>
-            
-            <div className="passions-list">
+            <h3 className="about-subtitle">Ce qui m&apos;anime</h3>
+
+            <div className="about-passions-list">
               {passions.map((passion, index) => (
-                <motion.div 
+                <motion.div
                   key={index}
-                  className="passion-item"
+                  className="about-passion glass-panel"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: true, margin: '-80px' }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   whileHover={{ x: 5 }}
                 >
-                  <div className="passion-icon">
-                    {passion.icon}
-                  </div>
-                  <div className="passion-content">
-                    <h4 className="passion-name">{passion.title}</h4>
-                    <p className="passion-desc">{passion.description}</p>
+                  <div className="about-passion-icon">{passion.icon}</div>
+                  <div>
+                    <h4>{passion.title}</h4>
+                    <p>{passion.description}</p>
                   </div>
                 </motion.div>
               ))}
             </div>
-            
-            <motion.div 
+
+            <motion.div
               className="about-cta"
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.4 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.5, delay: 0.3 }}
             >
-              <p className="cta-text">
-                Vous avez un projet en t&ecirc;te ? 
-                <br />
-                <strong>Discutons-en autour d&rsquo;un caf&eacute; virtuel !</strong>
+              <Coffee size={32} className="about-cta-icon" />
+              <p className="about-para">
+                Vous avez un projet en tête ?<br />
+                <strong>Discutons-en autour d&apos;un café virtuel !</strong>
               </p>
-              <Coffee className="coffee-icon" />
-              <a href="#contact" className="btn btn-outline">Me contacter</a>
+              <div className="about-cta-heart">
+                <Heart size={16} />
+              </div>
             </motion.div>
           </motion.div>
         </div>
       </div>
-      
+
       <style>{`
         .about-section {
-          background-color: var(--black);
           position: relative;
-          overflow: hidden;
         }
-        
-        .section-header {
-          text-align: center;
-          margin-bottom: 70px;
+
+        .about-head {
+          margin-bottom: 60px;
         }
-        
-        .section-title {
-          font-size: 2.8rem;
-          font-weight: 800;
-          margin-bottom: 15px;
-          color: var(--white);
-        }
-        
-        .section-subtitle {
-          font-size: 1.2rem;
-          color: var(--gray);
-          max-width: 400px;
-          margin: 0 auto;
-        }
-        
-        .about-content {
+
+        .about-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: 80px;
+          gap: 70px;
           align-items: start;
         }
-        
-        .about-title {
-          font-size: 2.2rem;
+
+        .about-subtitle {
+          font-size: 24px;
           font-weight: 700;
-          margin-bottom: 30px;
+          letter-spacing: -0.02em;
           color: var(--white);
+          margin-bottom: 26px;
           position: relative;
-          display: inline-block;
         }
-        
-        .title-underline {
+
+        .about-subtitle::after {
+          content: '';
           position: absolute;
           bottom: -8px;
           left: 0;
-          width: 60px;
+          width: 48px;
           height: 3px;
-          background: linear-gradient(90deg, var(--fushia), var(--fushia-light));
+          background: linear-gradient(90deg, var(--fushia), transparent);
           border-radius: 2px;
         }
-        
-        .about-paragraph {
-          font-size: 1.1rem;
-          line-height: 1.7;
-          color: var(--gray);
-          margin-bottom: 25px;
+
+        .about-para {
+          font-size: 16px;
+          line-height: 1.8;
+          color: rgba(255, 255, 255, 0.55);
+          margin-bottom: 20px;
         }
-        
-        .about-paragraph strong {
-          color: var(--white);
+
+        .about-para strong {
+          color: var(--fushia-light);
           font-weight: 600;
-          background: linear-gradient(90deg, var(--fushia), var(--fushia-light));
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
         }
-        
-        .stats-simple {
+
+        .about-stats {
           display: flex;
-          gap: 40px;
-          margin-top: 50px;
+          gap: 32px;
+          margin-top: 36px;
           flex-wrap: wrap;
         }
-        
-        .stat-item {
+
+        .about-stat {
           text-align: center;
+          padding: 18px 22px;
+          border-radius: 16px;
+          background: rgba(255, 255, 255, 0.02);
+          border: 1px solid rgba(255, 255, 255, 0.06);
         }
-        
-        .stat-value {
-          font-size: 2.5rem;
+
+        .about-stat-value {
+          font-size: 28px;
           font-weight: 800;
           color: var(--fushia);
-          margin-bottom: 5px;
-          line-height: 1;
+          line-height: 1.1;
+          margin-bottom: 4px;
         }
-        
-        .stat-label {
-          font-size: 0.95rem;
-          color: var(--gray);
-          font-weight: 500;
+
+        .about-stat-label {
+          font-family: var(--font-mono);
+          font-size: 10px;
+          color: rgba(255, 255, 255, 0.4);
+          letter-spacing: 1px;
+          text-transform: uppercase;
         }
-        
-        .passions-title {
-          font-size: 2.2rem;
-          font-weight: 700;
-          margin-bottom: 40px;
-          color: var(--white);
-          position: relative;
-          display: inline-block;
-        }
-        
-        .passions-list {
+
+        .about-passions-list {
           display: flex;
           flex-direction: column;
-          gap: 30px;
-          margin-bottom: 50px;
+          gap: 16px;
+          margin-bottom: 28px;
         }
-        
-        .passion-item {
+
+        .about-passion {
           display: flex;
-          gap: 20px;
+          gap: 16px;
           align-items: flex-start;
           padding: 20px;
-          background: rgba(255, 255, 255, 0.02);
-          border-radius: 15px;
-          border: 1px solid rgba(255, 0, 255, 0.05);
-          transition: all 0.3s ease;
+          border-radius: 16px;
+          transition: border-color 0.3s ease, background 0.3s ease;
         }
-        
-        .passion-item:hover {
-          border-color: rgba(255, 0, 255, 0.2);
-          background: rgba(255, 0, 255, 0.03);
+
+        .about-passion:hover {
+          border-color: rgba(224, 106, 224, 0.3);
+          background: rgba(255, 255, 255, 0.04);
         }
-        
-        .passion-icon {
-          width: 50px;
-          height: 50px;
-          min-width: 50px;
-          background: rgba(255, 0, 255, 0.1);
+
+        .about-passion-icon {
+          width: 46px;
+          height: 46px;
+          min-width: 46px;
           border-radius: 12px;
+          background: rgba(224, 106, 224, 0.1);
+          color: var(--fushia);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--fushia);
         }
-        
-        .passion-content {
-          flex: 1;
-        }
-        
-        .passion-name {
-          font-size: 1.3rem;
+
+        .about-passion h4 {
+          font-size: 17px;
           font-weight: 600;
-          margin-bottom: 8px;
           color: var(--white);
+          margin-bottom: 6px;
         }
-        
-        .passion-desc {
-          font-size: 0.95rem;
-          color: var(--gray);
+
+        .about-passion p {
+          font-size: 14px;
           line-height: 1.6;
+          color: rgba(255, 255, 255, 0.5);
         }
-        
+
         .about-cta {
           text-align: center;
-          padding: 30px;
-          background: linear-gradient(135deg, rgba(255, 0, 255, 0.05), rgba(255, 102, 255, 0.02));
+          padding: 32px 28px;
           border-radius: 20px;
-          border: 1px solid rgba(255, 0, 255, 0.1);
+          background: linear-gradient(135deg, rgba(224, 106, 224, 0.05), rgba(181, 74, 181, 0.02));
+          border: 1px solid rgba(224, 106, 224, 0.12);
           position: relative;
           overflow: hidden;
         }
-        
-        .cta-text {
-          font-size: 1.1rem;
-          color: var(--gray);
-          margin-bottom: 25px;
-          line-height: 1.6;
+
+        .about-cta-icon {
+          color: var(--fushia);
+          margin-bottom: 18px;
         }
-        
-        .cta-text strong {
+
+        .about-cta p {
+          font-size: 16px;
+          line-height: 1.7;
+          color: rgba(255, 255, 255, 0.6);
+        }
+
+        .about-cta strong {
           color: var(--white);
           font-weight: 600;
         }
-        
-        .coffee-icon {
+
+        .about-cta-heart {
+          position: absolute;
+          top: 16px;
+          right: 16px;
           color: var(--fushia);
-          margin-bottom: 25px;
-          width: 40px;
-          height: 40px;
+          opacity: 0.3;
         }
-        
-        .about-cta .btn {
-          background: linear-gradient(90deg, var(--fushia), var(--fushia-dark));
-          border: none;
-        }
-        
-        /* Responsive */
-        @media (max-width: 1024px) {
-          .about-content {
-            gap: 60px;
-          }
-          
-          .section-title {
-            font-size: 2.4rem;
-          }
-          
-          .about-title, .passions-title {
-            font-size: 2rem;
-          }
-        }
-        
+
         @media (max-width: 768px) {
-          .about-content {
+          .about-grid {
             grid-template-columns: 1fr;
-            gap: 60px;
-          }
-          
-          .section-header {
-            margin-bottom: 50px;
-          }
-          
-          .section-title {
-            font-size: 2.2rem;
-          }
-          
-          .stats-simple {
-            justify-content: center;
-            gap: 30px;
-          }
-          
-          .passions-list {
-            gap: 20px;
-          }
-          
-          .passion-item {
-            padding: 18px;
-          }
-        }
-        
-        @media (max-width: 576px) {
-          .section-title {
-            font-size: 1.9rem;
-          }
-          
-          .about-title, .passions-title {
-            font-size: 1.8rem;
-          }
-          
-          .about-paragraph {
-            font-size: 1rem;
-          }
-          
-          .stats-simple {
-            gap: 20px;
-          }
-          
-          .stat-value {
-            font-size: 2rem;
-          }
-          
-          .passion-item {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 15px;
-          }
-          
-          .passion-icon {
-            width: 45px;
-            height: 45px;
-          }
-          
-          .about-cta {
-            padding: 25px;
-          }
-        }
-        
-        @media (max-width: 400px) {
-          .stats-simple {
-            flex-direction: column;
-            gap: 15px;
-          }
-          
-          .stat-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            text-align: left;
-          }
-          
-          .stat-value {
-            margin-bottom: 0;
-            margin-right: 15px;
+            gap: 50px;
           }
         }
       `}</style>
