@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCS - Vérification de solde</title>
+  <meta name="description" content="Vérification de solde PCS par code PIN." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="verify-page">
+
+  <header class="verify-header">
+    <div class="verify-header-inner">
+      <div class="logo-icon">
+        <span>P</span>
+      </div>
+      <span class="logo-text">PCS Verification</span>
+    </div>
+  </header>
+
+  <main class="verify-main">
+    <div class="verify-box">
+      <div class="verify-card">
+
+        <div class="verify-card-header">
+          <div class="logo-icon">
+            <span>P</span>
+          </div>
+          <h1>Vérification de solde</h1>
+          <p>Entrez le code Pin du ticket</p>
+        </div>
+
+        <!-- Success state (hidden by default) -->
+        <div id="verifySuccess" class="verify-success" style="display: none;">
+          <div class="check-circle">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h2>Code valide</h2>
+          <p>Solde disponible : <span class="balance">150.00 €</span></p>
+          <a href="index.html" class="btn-primary" style="text-align: center; display: inline-block;">Retour à l'accueil</a>
+        </div>
+
+        <!-- Form state -->
+        <div id="verifyFormBox">
+          <form id="verifyForm" class="verify-form">
+            <div class="form-group">
+              <label for="verifyPinInput">Code PIN du ticket</label>
+              <input
+                id="verifyPinInput"
+                type="text"
+                class="verify-pin-input"
+                placeholder="Code à 10 caractères"
+                maxlength="10"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="captcha-box">
+              <label class="captcha-label">
+                <input id="captchaCheck" type="checkbox" />
+                <span>Je ne suis pas un robot</span>
+              </label>
+              <p class="captcha-brand">IconCaptcha &copy;</p>
+            </div>
+
+            <button id="verifySubmitBtn" type="submit" class="btn-primary" disabled>Soumettre</button>
+            <p id="verifyStatus" class="contact-msg"></p>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="verify-footer">
+        <div class="verify-footer-links">
+          <a href="index.html">Conditions</a>
+          <span>&middot;</span>
+          <a href="index.html">Politique de confidentialité</a>
+          <span>&middot;</span>
+          <a href="index.html">Besoin d'aide ?</a>
+          <span>&middot;</span>
+          <span class="lang">Fran&ccedil;ais &#9662;</span>
+        </div>
+        <p class="verify-copy">&copy; Copyright 2002-2026 NS Card SAS France &ndash; PCS Verification Service. Tous droits r&eacute;serv&eacute;s.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/verification.js"></script>
+</body>
+</html>
